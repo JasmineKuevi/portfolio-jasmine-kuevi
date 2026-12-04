@@ -1,10 +1,7 @@
-﻿import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, MapPin, Download, Sun, Moon, Menu, X, Code2, GraduationCap, Braces, Smartphone, Database, Layers3, Wrench, Palette, Send, Phone, Check, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import portrait from '@/assets/jasmine-portrait.png.asset.json';
-import scolarisPreview from '@/assets/scolaris_preview.png.asset.json';
-import factivaPreview from '@/assets/factiva_preview.png.asset.json';
 
 const CV_URL = '/CV_KUEVI_Essi_Jasmine.pdf';
 const CV_NAME = 'CV_KUEVI_Essi_Jasmine.pdf';
@@ -36,7 +33,14 @@ function Index() {
   const [active, setActive] = useState('');
   const [contactReady, setContactReady] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
-  useEffect(() => { if (!zoomOpen) return; const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setZoomOpen(false); }; window.addEventListener('keydown', close); return () => window.removeEventListener('keydown', close); }, [zoomOpen]);
+
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setZoomOpen(false); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [zoomOpen]);
+
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
@@ -44,6 +48,37 @@ function Index() {
     navigation.forEach(item => { const element = document.getElementById(item.id); if (element) observer.observe(element); });
     return () => { observer.disconnect(); document.documentElement.classList.remove('dark'); };
   }, []);
+
+  useEffect(() => {
+    const selectors = '.stat, .experience, .project-card, .skill-card, .education-item, .language-row, .contact-link';
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(selectors));
+
+    cards.forEach((card) => {
+      const siblings = card.parentElement
+        ? Array.from(card.parentElement.querySelectorAll<HTMLElement>(`:scope > ${card.tagName.toLowerCase()}`))
+        : [card];
+      const indexInGroup = Math.max(0, siblings.indexOf(card));
+      card.classList.remove('is-visible');
+      card.classList.add('reveal-card');
+      card.style.setProperty('--reveal-delay', `${(indexInGroup % 4) * 180}ms`);
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    cards.forEach((card) => revealObserver.observe(card));
+    return () => revealObserver.disconnect();
+  }, [filter]);
+
   function toggleTheme() { setDark(!dark); document.documentElement.classList.toggle('dark', !dark); }
   function prepareEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,9 +93,9 @@ function Index() {
       <a className="brand min-w-0" href="#accueil" aria-label="Jasmine.K, accueil"><i className="brand-mark" aria-hidden="true">JK</i>Jasmine<span>.K</span></a>
       <nav aria-label="Navigation principale" className="desktop-nav">{navigation.map(item => <a className={`nav-link ${active === item.id ? 'active' : ''}`} key={item.id} href={`#${item.id}`}>{item.label}</a>)}</nav>
       <div className="flex shrink-0 items-center gap-2">
-        <Button asChild variant="ghost" size="icon" title="GitHub"><a href="https://github.com/JasmineKuevi" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a></Button>
-        <Button asChild variant="ghost" size="icon" title="LinkedIn"><a href="https://www.linkedin.com/in/essi-jasmine-kuevi-646752358" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a></Button>
-        <Button variant="ghost" size="icon" aria-label={dark ? 'Activer le mode clair' : 'Activer le mode sombre'} title={dark ? 'Mode clair' : 'Mode sombre'} onClick={toggleTheme}>{dark ? <Sun/> : <Moon/>}</Button>
+        <Button asChild variant="ghost" size="icon" title="GitHub"><a href="https://github.com/JasmineKuevi" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/></a></Button>
+        <Button asChild variant="ghost" size="icon" title="LinkedIn"><a href="https://www.linkedin.com/in/essi-jasmine-kuevi-646752358" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/></a></Button>
+        <Button asChild variant="ghost" size="icon" aria-label={dark ? 'Activer le mode clair' : 'Activer le mode sombre'} title={dark ? 'Mode clair' : 'Mode sombre'} onClick={toggleTheme}>{dark ? <Sun size={15}/> : <Moon size={15}/>}</Button>
         <Button asChild className="header-cv" size="sm"><a href={CV_URL} download={CV_NAME}><Download/> Télécharger mon CV</a></Button>
         <Button variant="ghost" size="icon" className="md:hidden" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</Button>
       </div>
@@ -97,5 +132,3 @@ function Index() {
     </main>{zoomOpen && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu agrandi de FACTIVA" onClick={() => setZoomOpen(false)}><Button variant="secondary" size="icon" className="lightbox-close" aria-label="Fermer l’aperçu" onClick={() => setZoomOpen(false)}><X/></Button><img src={"/factiva_preview.png"} alt="Interface FACTIVA en grand" onClick={e => e.stopPropagation()}/></div>}<footer className="container-wide footer-row"><p>© 2026 KUEVI Essi Jasmine — Tous droits réservés</p><a href="#accueil" className="inline-flex items-center gap-2">Retour en haut <ArrowRight size={12} className="-rotate-90"/></a></footer>
   </>;
 }
-
-
