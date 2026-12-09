@@ -161,8 +161,14 @@
   --color-gold: var(--gold);
   --color-success: var(--success);
   --color-surface: var(--surface);
+  --color-editorial-ink: var(--editorial-ink);
+  --color-editorial-paper: var(--editorial-paper);
+  --color-editorial-gold: var(--editorial-gold);
 }
 :root {
+  --editorial-ink: oklch(0.25822774 0.06404714 258.91019);
+  --editorial-paper: oklch(0.982 0.005 95);
+  --editorial-gold: oklch(0.79 0.1 83);
   --background: oklch(0.982 0.005 95);
   --foreground: oklch(0.2 0.05 265);
   --card: oklch(1 0 0);
@@ -298,6 +304,40 @@ button, a { touch-action: manipulation; }
 @media print { @page { size: A4; margin: 12mm; } body { background: var(--surface); }.no-print { display: none !important; }.cv-page { margin: 0; padding: 0; max-width: none; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 
 /* Ultra-modern refinements */
+.architecture-scene { max-width: 440px; }
+.architecture-visual { position: relative; z-index: 1; overflow: hidden; border-radius: 20px; border: 1px solid color-mix(in oklch, var(--gold) 35%, var(--border)); background: var(--surface); box-shadow: var(--shadow-xl); }
+.architecture-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 38px; padding-inline: 18px; background: var(--secondary); color: var(--muted-foreground); font: 9px ui-monospace, monospace; }
+.architecture-window-dots { display: flex; gap: 4px; }
+.architecture-window-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: .5; }
+.architecture-window-dots i:first-child { opacity: 1; }
+.architecture-cover { padding: 23px 24px 19px; background: var(--editorial-ink); color: var(--editorial-paper); }
+.architecture-kicker { display: flex; justify-content: space-between; gap: 12px; font: 8px ui-monospace, monospace; color: var(--editorial-gold); }
+.architecture-cover h2 { font-family: var(--font-display); font-size: 34px; line-height: 1.12; font-weight: 650; letter-spacing: 0; margin-block: 20px; }
+.architecture-cover h2 > span { display: block; }
+.architecture-period { color: var(--editorial-gold); }
+.architecture-signature { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 10px; padding-top: 14px; border-top: 1px solid color-mix(in oklch, var(--editorial-paper) 18%, transparent); }
+.architecture-signature svg { color: var(--editorial-gold); }
+.architecture-body { padding: 22px 22px 18px; }
+.architecture-section-label { display: flex; align-items: center; gap: 12px; color: var(--muted-foreground); font: 8px ui-monospace, monospace; }
+.architecture-line { height: 1px; flex: 1; background: var(--border); }
+.architecture-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-block: 18px; }
+.architecture-node-wrap { position: relative; min-width: 0; }
+.architecture-node { flex-direction: column; width: 100%; height: 69px; padding: 8px 2px; gap: 7px; border: 1px solid var(--border); border-radius: 8px; font-size: 10px; color: var(--muted-foreground); background: var(--background); transition: border-color .2s, background .2s, color .2s; }
+.architecture-node[aria-pressed="true"] { border-color: var(--gold); background: var(--accent); color: var(--primary); }
+.architecture-node svg { width: 21px; height: 21px; }
+.architecture-connector { position: absolute; right: -18px; top: 27px; color: var(--gold); }
+.architecture-detail { display: flex; align-items: flex-start; gap: 12px; min-height: 90px; padding-block: 1px 17px; border-bottom: 1px solid var(--border); }
+.architecture-detail-index { color: var(--gold); font: 19px ui-monospace, monospace; }
+.architecture-detail h3 { font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.architecture-detail p { color: var(--muted-foreground); font-size: 10px; line-height: 1.6; margin-block: 5px; }
+.architecture-detail-stack { font: 9px ui-monospace, monospace; color: var(--primary); }
+.architecture-stack { padding-top: 17px; }
+.architecture-stack > div { display: flex; flex-wrap: wrap; column-gap: 13px; row-gap: 7px; margin-top: 10px; }
+.architecture-stack > div > span { font: 10px ui-monospace, monospace; color: var(--foreground); }
+.architecture-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 22px; border-top: 1px solid var(--border); color: var(--muted-foreground); font: 8px ui-monospace, monospace; }
+.architecture-bottom > span:last-child { color: var(--gold); font-size: 16px; }
+@media (max-width: 1100px) { .architecture-scene { max-width: 400px; } }
+@media (max-width: 760px) { .architecture-scene { max-width: 400px; } .architecture-cover h2 { font-size: 32px !important; line-height: 1.12 !important; } }
 .hero > div:first-child { animation: hero-in .9s cubic-bezier(.2,.7,.2,1) both; }
 .portrait-scene { animation: hero-in 1.1s .15s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }

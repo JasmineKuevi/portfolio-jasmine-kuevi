@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, MapPin, Download, Sun, Moon, Menu, X, Code2, GraduationCap, Braces, Smartphone, Database, Layers3, Wrench, Palette, Send, Phone, Check, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ArchitectureVisual } from '@/components/architecture-visual';
 
 const CV_URL = '/CV_KUEVI_Essi_Jasmine.pdf';
 const CV_NAME = 'CV_KUEVI_Essi_Jasmine.pdf';
@@ -95,7 +96,7 @@ function Index() {
       <div className="flex shrink-0 items-center gap-2">
         <Button asChild variant="ghost" size="icon" title="GitHub"><a href="https://github.com/JasmineKuevi" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/></a></Button>
         <Button asChild variant="ghost" size="icon" title="LinkedIn"><a href="https://www.linkedin.com/in/essi-jasmine-kuevi-646752358" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/></a></Button>
-        <Button asChild variant="ghost" size="icon" aria-label={dark ? 'Activer le mode clair' : 'Activer le mode sombre'} title={dark ? 'Mode clair' : 'Mode sombre'} onClick={toggleTheme}>{dark ? <Sun size={15}/> : <Moon size={15}/>}</Button>
+        <Button variant="ghost" size="icon" aria-label={dark ? 'Activer le mode clair' : 'Activer le mode sombre'} title={dark ? 'Mode clair' : 'Mode sombre'} onClick={toggleTheme}>{dark ? <Sun size={15}/> : <Moon size={15}/>}</Button>
         <Button asChild className="header-cv" size="sm"><a href={CV_URL} download={CV_NAME}><Download/> Télécharger mon CV</a></Button>
         <Button variant="ghost" size="icon" className="md:hidden" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</Button>
       </div>
@@ -111,7 +112,7 @@ function Index() {
         <div className="hero-actions"><Button asChild><a href="#projets">Voir mes projets <ArrowUpRight/></a></Button><Button asChild variant="outline"><a href={CV_URL} download={CV_NAME}><Download/> Télécharger mon CV</a></Button><Button asChild variant="ghost"><a href="#contact"><Mail/> Me contacter</a></Button></div>
         <div className="quick-links"><a href="https://github.com/JasmineKuevi" target="_blank" rel="noreferrer"><Github size={14}/>GitHub <ArrowUpRight size={11}/></a><a href="https://www.linkedin.com/in/essi-jasmine-kuevi-646752358" target="_blank" rel="noreferrer"><Linkedin size={14}/>LinkedIn <ArrowUpRight size={11}/></a><a href="mailto:jojokuevi@gmail.com"><Mail size={14}/>Email</a><span><MapPin size={14}/>Lomé, Togo</span></div>
       </div>
-      <div className="portrait-scene reveal"><div className="portrait-halo" aria-hidden="true"/><div className="portrait-frame"><img src={"/jasmine-portrait.jpeg"} alt="Portrait professionnel de KUEVI Essi Jasmine" width={768} height={768} fetchPriority="high"/></div><div className="glass-card top-left"><span aria-hidden="true">🎓</span> Master 1 Big Data</div><div className="glass-card bottom-right"><span aria-hidden="true">💻</span> Full Stack & Architecture</div></div>
+      <ArchitectureVisual/>
     </section>
 
     <div className="stats-band"><div className="container-wide stats-grid">{[{ value: '3+', label: 'Expériences professionnelles' },{ value: '5+', label: 'Projets conçus & développés' },{ value: 'Master 1', label: 'Big Data · En cours' },{ value: 'Très-Bien', label: 'Mention · Soutenance de Licence' }].map(stat => <div className="stat" key={stat.value}><strong>{stat.value}</strong><small>{stat.label}</small></div>)}</div></div>
