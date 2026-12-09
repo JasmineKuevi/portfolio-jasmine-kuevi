@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, MapPin, Download, Sun, Moon, Menu, X, Code2, GraduationCap, Braces, Smartphone, Database, Layers3, Wrench, Palette, Send, Phone, Check, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -102,17 +102,23 @@ function Index() {
       </div>
     </div><nav className={`mobile-nav ${menuOpen ? 'open' : ''}`} aria-label="Navigation mobile">{navigation.map(item => <a className="nav-link" href={`#${item.id}`} key={item.id} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<a className="nav-link" href={CV_URL} download={CV_NAME}>Télécharger mon CV <Download size={12} className="inline"/></a></nav></div></header>
 
-    <main><section id="accueil" className="container-wide hero">
-      <div className="min-w-0 reveal">
-        <div className="availability"><span className="status-dot"/>Disponible pour opportunités <span className="text-border">•</span> Master 1 Big Data</div>
-        <h1>KUEVI Essi<span>Jasmine<span className="inline text-foreground">.</span></span></h1>
-        <p className="hero-subtitle">Développeuse Logicielle Full Stack</p>
-        <p className="hero-specialties">Architecture Logicielle <span className="mx-1 text-primary">•</span> Web <span className="mx-1 text-primary">•</span> Mobile & Big Data</p>
-        <p className="hero-welcome">Bienvenue ! Ravie de vous accueillir sur mon portfolio 👋</p><p className="hero-description">Diplômée en Architecture des Logiciels et actuellement en Master 1 Big Data à ESGIS Togo, je conçois et développe des applications web et mobiles performantes, des API REST robustes et des solutions numériques orientées données.</p>
-        <div className="hero-actions"><Button asChild><a href="#projets">Voir mes projets <ArrowUpRight/></a></Button><Button asChild variant="outline"><a href={CV_URL} download={CV_NAME}><Download/> Télécharger mon CV</a></Button><Button asChild variant="ghost"><a href="#contact"><Mail/> Me contacter</a></Button></div>
-        <div className="quick-links"><a href="https://github.com/JasmineKuevi" target="_blank" rel="noreferrer"><Github size={14}/>GitHub <ArrowUpRight size={11}/></a><a href="https://www.linkedin.com/in/essi-jasmine-kuevi-646752358" target="_blank" rel="noreferrer"><Linkedin size={14}/>LinkedIn <ArrowUpRight size={11}/></a><a href="mailto:jojokuevi@gmail.com"><Mail size={14}/>Email</a><span><MapPin size={14}/>Lomé, Togo</span></div>
+    <main><section id="accueil" className="container-wide hero editorial-hero">
+      <div className="hero-heading reveal">
+        <div className="availability"><span className="status-dot"/><span>Disponible pour opportunités <span className="availability-divider">•</span> Master 1 Big Data</span></div>
+        <h1>KUEVI Essi <span>Jasmine<span className="hero-period">.</span></span></h1>
+        <p className="hero-subtitle">Développeuse Logicielle Full Stack <span className="hero-role-dash">—</span></p>
+        <p className="hero-specialties">Architecture Logicielle <span>•</span> Web <span>•</span> Mobile & Big Data</p>
       </div>
-      <ArchitectureVisual/>
+      <div className="hero-bento">
+        <div className="hero-introduction reveal">
+          <div className="hero-intro-label"><span className="hero-rule"/>DE LA CONCEPTION À LA DONNÉE</div>
+          <p className="hero-description">Diplômée en <strong>Architecture des Logiciels</strong> à ESGIS Togo, avec une <strong>Mention Très-Bien en soutenance</strong>, je poursuis actuellement un <strong>Master 1 Big Data</strong>.</p>
+          <p className="hero-description hero-description-secondary">Je conçois des applications web et mobiles fiables, des API structurées et des solutions orientées données.</p>
+          <div className="hero-actions"><Button asChild><a href="#projets">Voir mes projets <ArrowUpRight/></a></Button><Button asChild variant="outline"><a href={CV_URL} target="_blank" rel="noopener noreferrer"><Download/> Télécharger mon CV</a></Button><Button asChild variant="ghost"><a href="#contact"><Mail/> Me contacter</a></Button></div>
+          <div className="quick-links"><Button asChild variant="link"><a href="https://github.com/JasmineKuevi" target="_blank" rel="noreferrer"><Github size={14}/>GitHub</a></Button><Button asChild variant="link"><a href="https://www.linkedin.com/in/essi-jasmine-kuevi-646752358" target="_blank" rel="noreferrer"><Linkedin size={14}/>LinkedIn</a></Button><Button asChild variant="link"><a href="mailto:jojokuevi@gmail.com"><Mail size={14}/>Email</a></Button><span><MapPin size={14}/>Lomé, Togo</span></div>
+        </div>
+        <ArchitectureVisual/>
+      </div>
     </section>
 
     <div className="stats-band"><div className="container-wide stats-grid">{[{ value: '3+', label: 'Expériences professionnelles' },{ value: '5+', label: 'Projets conçus & développés' },{ value: 'Master 1', label: 'Big Data · En cours' },{ value: 'Très-Bien', label: 'Mention · Soutenance de Licence' }].map(stat => <div className="stat" key={stat.value}><strong>{stat.value}</strong><small>{stat.label}</small></div>)}</div></div>
