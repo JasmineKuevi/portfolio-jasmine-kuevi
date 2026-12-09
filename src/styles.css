@@ -327,7 +327,7 @@ button, a { touch-action: manipulation; }
 .architecture-node svg { width: 21px; height: 21px; }
 .architecture-connector { position: absolute; right: -18px; top: 27px; color: var(--gold); }
 .architecture-detail { display: flex; align-items: flex-start; gap: 12px; min-height: 90px; padding-block: 1px 17px; border-bottom: 1px solid var(--border); }
-.architecture-detail-index { color: var(--gold); font: 19px ui-monospace, monospace; }
+.architecture-detail-index { flex-shrink: 0; white-space: nowrap; color: var(--gold); font: 19px ui-monospace, monospace; }
 .architecture-detail h3 { font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0; }
 .architecture-detail p { color: var(--muted-foreground); font-size: 10px; line-height: 1.6; margin-block: 5px; }
 .architecture-detail-stack { font: 9px ui-monospace, monospace; color: var(--primary); }
